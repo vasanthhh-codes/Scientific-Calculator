@@ -1,0 +1,107 @@
+/* Material Design inspired CSS for Scientific Calculator */
+
+body {
+    background: #f5f5f5;
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.calculator-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(60, 64, 67, 0.15);
+    padding: 32px 24px 24px 24px;
+}
+
+.calculator-display {
+    background: #212121;
+    color: #fff;
+    font-size: 2.2rem;
+    border-radius: 8px;
+    padding: 18px 16px;
+    margin-bottom: 24px;
+    text-align: right;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(60, 64, 67, 0.08);
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.button {
+    background: #e0e0e0;
+    color: #212121;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    padding: 16px 0;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(60, 64, 67, 0.07);
+}
+
+.button:active {
+    background: #bdbdbd;
+}
+
+.button.operator {
+    background: #1976d2;
+    color: #fff;
+}
+
+.button.operator:active {
+    background: #1565c0;
+}
+
+.button.equal {
+    background: #43a047;
+    color: #fff;
+    grid-column: span 2;
+}
+
+.button.equal:active {
+    background: #388e3c;
+}
+
+.button.clear {
+    background: #e53935;
+    color: #fff;
+}
+
+.button.clear:active {
+    background: #c62828;
+}
+
+.button.function {
+    background: #fffde7;
+    color: #fbc02d;
+    font-weight: bold;
+}
+
+.button.function:active {
+    background: #fff9c4;
+}
+
+@media (max-width: 500px) {
+    .calculator-container {
+        max-width: 98vw;
+        padding: 16px 8px 12px 8px;
+    }
+    .calculator-display {
+        font-size: 1.4rem;
+        padding: 12px 8px;
+    }
+    .calculator-buttons {
+        gap: 8px;
+    }
+    .button {
+        font-size: 0.95rem;
+        padding: 10px 0;
+    }
+}

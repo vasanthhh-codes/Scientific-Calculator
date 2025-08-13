@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scientific Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        .calculator { width: 350px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);}
+        .display { width: 100%; height: 50px; font-size: 1.5em; text-align: right; margin-bottom: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;}
+        .buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;}
+        button { padding: 15px; font-size: 1em; border: none; border-radius: 5px; background: #e0e0e0; cursor: pointer; transition: background 0.2s;}
+        button:hover { background: #bdbdbd;}
+        .wide { grid-column: span 2;}
+        .op { background: #90caf9;}
+        .op:hover { background: #42a5f5;}
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" class="display" readonly>
+        <div class="buttons">
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="op" onclick="append('/')">÷</button>
+            <button class="op" onclick="append('**')">^</button>
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="op" onclick="append('*')">×</button>
+            <button class="op" onclick="append('sqrt(')">√</button>
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="op" onclick="append('-')">−</button>
+            <button class="op" onclick="append('log(')">log</button>
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button onclick="append('(')">(</button>
+            <button onclick="append(')')">)</button>
+            <button class="op" onclick="append('+')">+</button>
+            <button onclick="append('sin(')">sin</button>
+            <button onclick="append('cos(')">cos</button>
+            <button onclick="append('tan(')">tan</button>
+            <button onclick="append('pi')">π</button>
+            <button onclick="append('e')">e</button>
+            <button onclick="clearDisplay()" class="wide">C</button>
+            <button onclick="backspace()">←</button>
+            <button onclick="calculate()" class="wide op">=</button>
+        </div>
+    </div>
+    <script>
+        const display = document.getElementById('display');
+        function append(val) {
+            display.value += val;
+        }
+        function clearDisplay() {
+            display.value = '';
+        }
+        function backspace() {
+            display.value = display.value.slice(0, -1);
+        }
+        function calculate() {
+            let expr = display.value
+                .replace(/π/g, Math.PI)
+                .replace(/e/g, Math.E)
+                .replace(/sqrt\(/g, 'Math.sqrt(')
+                .replace(/sin\(/g, 'Math.sin(')
+                .replace(/cos\(/g, 'Math.cos(')
+                .replace(/tan\(/g, 'Math.tan(')
+                .replace(/log\(/g, 'Math.log10(');
+            try {
+                display.value = eval(expr);
+            } catch {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
